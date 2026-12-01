@@ -4,10 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Layernetes is a platform for building, shipping, and hosting CrewAI-powered AI
-agents on a Kubernetes cloud (Talos Linux in production). A developer writes an
-agent locally and `llnate push` deploys it to a sandboxed, per-namespace pod
-with a public URL callable over MCP or HTTP.
+Layernetes: Agentic Sandboxes powered by the Learning Layer Cloud. A developer writes a CrewAI-powered agent locally
+and `llnate push` deploys it to a sandboxed, per-namespace pod on Kubernetes
+(Talos Linux in production) with a public URL callable over MCP or HTTP.
+Position it as Agentic Sandboxes, not as agent hosting, and always keep
+"Learning Layer" in the brand line; `site/STYLEGUIDE.md` holds it.
 
 Read `README.md` first — it is the source of truth for the architecture, the
 end-to-end flow, and the frozen contracts. This file covers what the README

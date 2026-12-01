@@ -9,9 +9,8 @@
 
 ## What it is
 
-Layernetes is a platform for building, shipping, and hosting
-CrewAI-powered AI agents on the Learning Layer cloud — a Kubernetes platform
-running on Talos Linux. A developer writes an agent locally and `llnate push`
+Layernetes runs Agentic Sandboxes powered by the Learning Layer Cloud
+(Kubernetes on Talos Linux) for CrewAI-powered AI agents. A developer writes an agent locally and `llnate push`
 deploys it to a sandboxed, per-namespace pod with a public URL callable over
 MCP or plain HTTP.
 
@@ -19,8 +18,8 @@ MCP or plain HTTP.
   Layer (https://www.learninglayer.ai/) for the Learning Layer cloud.
 - Source: https://github.com/elg0nz/layernetes, AGPL-3.0-or-later. Commercial
   licensing: business@sanscourier.ai.
-- Hosted service is members-only (Learning Layer AI floor via
-  https://frontiertower.io); the platform itself can be self-hosted on any
+- The Learning Layer sandbox is members-only, on the Learning Layer Labs
+  (https://www.learninglayer.ai/); the platform itself can be self-hosted on any
   Kubernetes cluster.
 
 ## The developer loop

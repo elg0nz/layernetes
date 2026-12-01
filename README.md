@@ -2,9 +2,9 @@
 
 Your agent works. Give it a URL.
 
-Layernetes is the [Learning Layer](https://www.learninglayer.ai/) cloud for [CrewAI](https://github.com/crewAIInc/crewAI)-powered agents. Write the agent locally, run `llnate push`, and it goes live at a public URL any human or any AI can call over MCP or plain HTTP.
+Layernetes runs Agentic Sandboxes powered by the [Learning Layer](https://www.learninglayer.ai/) Cloud. Write a [CrewAI](https://github.com/crewAIInc/crewAI)-powered agent locally, run `llnate push`, and it goes live in its own sandboxed Kubernetes namespace at a public URL any human or any AI can call over MCP or plain HTTP.
 
-It's built by [Sanscourier.ai](https://sanscourier.ai) for the Learning Layer cloud. The full platform is open source; hosted access is members-only for now. See [License](#license).
+It's built by [Sanscourier.ai](https://sanscourier.ai) for the Learning Layer cloud. The full platform is open source; access to the Learning Layer sandbox is members-only for now. See [License](#license).
 
 ## Fastest Setup
 

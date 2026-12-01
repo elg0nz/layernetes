@@ -20,12 +20,12 @@ const appJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Layernetes',
-  alternateName: ['llnate', 'the Learning Layer cloud'],
+  alternateName: ['llnate', 'Layernetes Agentic Sandboxes', 'the Learning Layer Cloud'],
   url: 'https://layernetes.wtp.io',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'macOS, Linux',
   description:
-    "Layernetes is the Learning Layer cloud for AI agents. Write a CrewAI-powered agent locally, run llnate push, and it goes live at a public URL any human or any AI can call — over MCP or plain HTTP. Secrets are sops/age-encrypted and decrypted only in memory. Members-only for now; source is AGPL-3.0-or-later.",
+    "Layernetes runs Agentic Sandboxes powered by the Learning Layer Cloud. Write a CrewAI-powered agent locally, run llnate push, and it goes live in its own sandboxed Kubernetes namespace at a public URL any human or any AI can call — over MCP or plain HTTP. Secrets are sops/age-encrypted and decrypted only in memory. Members-only for now; source is AGPL-3.0-or-later.",
   codeRepository: 'https://github.com/elg0nz/layernetes',
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   datePublished: '2026-07-06',
@@ -58,13 +58,13 @@ const howToJsonLd = JSON.stringify({
 ---
 <Base
   title="Layernetes — Your agent is ready. Give it a URL."
-  description="Learning Layer's cloud for AI agents. Write your agent, run llnate push, and it goes live at a public URL any human or any AI can call. Exclusive to the AI floor."
+  description="Agentic Sandboxes powered by the Learning Layer Cloud. Write your agent, run llnate push, and it goes live in its own sandbox at a public URL any human or any AI can call. Exclusive to members on the Learning Layer Labs."
   accent="#ed8b3a"
   accentRgb="237, 139, 58"
   page="home"
 >
   <Fragment slot="head">
-    <meta name="keywords" content="AI agent hosting, deploy AI agents, CrewAI hosting, MCP server hosting, push to deploy agents, llnate, Layernetes, Learning Layer cloud, agent deployment platform, MCP endpoint, FastMCP, host CrewAI agent, AI agent URL, Kubernetes AI agents" />
+    <meta name="keywords" content="agentic sandbox, AI agent sandbox, Kubernetes agent sandbox, agentic sandboxes, deploy AI agents, CrewAI sandbox, MCP server sandbox, push to deploy agents, llnate, Layernetes, Learning Layer Cloud, MCP endpoint, FastMCP, host CrewAI agent, AI agent URL, Kubernetes AI agents" />
     <script type="application/ld+json" set:html={appJsonLd} />
     <script type="application/ld+json" set:html={howToJsonLd} />
   </Fragment>
@@ -72,7 +72,9 @@ const howToJsonLd = JSON.stringify({
   <header id="top" class="ll-hero" data-screen-label="Hero">
     <div class="ll-eyebrow-badge">
       <span class="ll-eyebrow-dot"></span>
-      The Learning Layer cloud, built by Sanscourier.ai
+      <span>Agentic Sandboxes powered by the Learning Layer Cloud</span>
+      <span class="ll-eyebrow-sep" aria-hidden="true"></span>
+      <span class="ll-eyebrow-credit">Built by Sanscourier.ai</span>
     </div>
 
     <h1 class="ll-hero-title">

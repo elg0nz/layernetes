@@ -17,7 +17,7 @@ from . import __version__, api, config, project, scaffold
 
 app = typer.Typer(
     name="llnate",
-    help="Build, ship, and host CrewAI agents on the Learning Layer cloud.",
+    help="Build and ship CrewAI agents to Agentic Sandboxes powered by the Learning Layer Cloud.",
     no_args_is_help=True,
 )
 

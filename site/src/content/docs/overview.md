@@ -15,7 +15,7 @@ head:
             "name": "What is Layernetes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Layernetes is the Learning Layer cloud for AI agents, built by Sanscourier.ai. You write a CrewAI-powered agent locally, run llnate push, and it goes live at a public URL any human or any AI can call — over MCP or plain HTTP. The source is open under AGPL-3.0-or-later at github.com/elg0nz/layernetes."
+              "text": "Layernetes runs Agentic Sandboxes powered by the Learning Layer Cloud, built by Sanscourier.ai. You write a CrewAI-powered agent locally, run llnate push, and it goes live in its own sandbox at a public URL any human or any AI can call — over MCP or plain HTTP. The source is open under AGPL-3.0-or-later at github.com/elg0nz/layernetes."
             }
           },
           {
@@ -47,7 +47,7 @@ head:
             "name": "How do I get access to Layernetes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Layernetes is members-only for now. Become a member at frontiertower.io, join the AI floor, then email business@sanscourier.ai for access. The platform source is open (AGPL-3.0-or-later), so you can also self-host it on any Kubernetes cluster."
+              "text": "Layernetes is members-only for now. Become a member on the Learning Layer Labs (learninglayer.ai), then email business@sanscourier.ai for access. The platform source is open (AGPL-3.0-or-later), so you can also self-host it on any Kubernetes cluster."
             }
           },
           {
@@ -64,7 +64,7 @@ head:
 
 Layernetes turns a local AI agent into a live, public URL with one command. Write your agent, run `llnate push`, and it deploys with its own address, callable over MCP or plain HTTP.
 
-It's built by [Sanscourier.ai](https://sanscourier.ai) and runs as the private cloud for [Learning Layer](https://www.learninglayer.ai/)'s AI floor. It's open source under the [AGPL](https://github.com/elg0nz/layernetes).
+It's built by [Sanscourier.ai](https://sanscourier.ai) and runs as the private cloud on the [Learning Layer Labs](https://www.learninglayer.ai/). It's open source under the [AGPL](https://github.com/elg0nz/layernetes).
 
 New here? Read [Introducing Layernetes](/blog/introducing-layernetes/) for the guided tour. This page is the quick reference.
 
@@ -104,7 +104,7 @@ Your credentials are readable by exactly one thing: your running agent.
 4. **Expose.** Your agent gets a public address that includes the fingerprint of the deployed code, so every revision has a stable URL.
 5. **Serve.** Clients reach it over MCP or HTTP.
 
-Each agent runs isolated, on the Learning Layer cloud's own hardware. The full architecture, the security model, and the local development guide live in the [repo](https://github.com/elg0nz/layernetes).
+Each agent runs in its own sandbox, on the Learning Layer cloud's own hardware. The full architecture, the security model, and the local development guide live in the [repo](https://github.com/elg0nz/layernetes).
 
 ## Packages
 
@@ -120,14 +120,14 @@ Each agent runs isolated, on the Learning Layer cloud's own hardware. The full a
 
 Layernetes is members only for now. To try it:
 
-1. Become a member at [Frontier Tower](https://frontiertower.io) and join the AI floor.
+1. Become a member on the [Learning Layer Labs](https://www.learninglayer.ai/).
 2. Email [business@sanscourier.ai](mailto:business@sanscourier.ai) for access.
 
 ## FAQ
 
 ### What is Layernetes?
 
-The Learning Layer cloud for AI agents, built by [Sanscourier.ai](https://sanscourier.ai). You write a CrewAI-powered agent locally, run `llnate push`, and it goes live at a public URL any human or any AI can call — over MCP or plain HTTP. The source is open under the AGPL at [github.com/elg0nz/layernetes](https://github.com/elg0nz/layernetes).
+Agentic Sandboxes powered by the Learning Layer Cloud, built by [Sanscourier.ai](https://sanscourier.ai). You write a CrewAI-powered agent locally, run `llnate push`, and it goes live in its own sandbox at a public URL any human or any AI can call — over MCP or plain HTTP. The source is open under the AGPL at [github.com/elg0nz/layernetes](https://github.com/elg0nz/layernetes).
 
 ### How do I deploy an AI agent on Layernetes?
 

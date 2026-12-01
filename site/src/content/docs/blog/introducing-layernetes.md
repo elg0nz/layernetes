@@ -2,7 +2,7 @@
 title: "Ship an AI agent in a minute, not a week"
 date: 2026-07-06
 authors: glo
-excerpt: "Building an agent got easy. Getting it off your laptop still costs a week of infrastructure. Layernetes turns that week into one command: your agent goes live at a public URL, on an on-prem cluster you can walk over and touch."
+excerpt: "Building an agent got easy. Getting it off your laptop still costs a week of infrastructure. Layernetes turns that week into one command: your agent goes live at a public URL, on an on-prem cluster that lives in the Learning Layer Labs."
 ---
 
 You built an agent this week. It works. And the only person on earth who can use it is you, because it lives in a terminal on your laptop.
@@ -11,7 +11,7 @@ I've spent decades building software used by millions of people. So I can tell y
 
 The hard part is the week after: the container, the server, the secrets that can't live in the repo, the domain, the TLS, and the glue between them. A week if you've done it before. A month if you're learning as you go. Then the next agent shows up and you pay it all again.
 
-That week is where most agents quietly die. Not from a bug, from a tax. It annoyed me enough, watching it happen on Learning Layer's AI floor, that I built the thing that deletes it.
+That week is where most agents quietly die. Not from a bug, from a tax. It annoyed me enough, watching it happen on the Learning Layer Labs, that I built the thing that deletes it.
 
 ```sh
 llnate push
@@ -58,7 +58,7 @@ That link is real, public, and yours.
 
 A URL changes what your agent is. On your laptop it's a script with an audience of one. At a public address it's something people, and other agents, can reach. Every push gets you:
 
-- **Hosting on the floor's own compute.** No cloud account to open, no card on file, no surprise bill at the end of the month.
+- **Your own Agentic Sandbox, on the Labs' own compute.** No cloud account to open, no card on file, no surprise bill at the end of the month.
 - **A public URL fingerprinted to the exact code you shipped**, so you always know which build is behind the link you handed out.
 - **Keys that only your running agent can read**, decrypted in memory the instant it starts. Not in a file, not in a dashboard, not readable from a terminal, including mine.
 - **One address that speaks both plain HTTP and MCP.** A browser, a teammate, and Claude all reach the same agent the same way, and your agent becomes a tool other agents can call.
@@ -69,19 +69,19 @@ Demo it from anyone's phone. Share it with nothing to install on their end. Hand
 
 `llnate push` feels like pushing code to GitHub. On the far side, the platform runs the week you skipped, in order: it packages your agent, gives it an address and TLS, unlocks your keys in memory, seals it into its own space so your agent and your neighbor's never touch, and switches it on.
 
-I built each of those steps so you would never see them. That's the whole theory: a step I do once is a step a hundred builders on this floor never do again. The commands you don't type are the product.
+I built each of those steps so you would never see them. That's the whole theory: a step I do once is a step a hundred builders in the Learning Layer Labs never do again. The commands you don't type are the product.
 
-None of this runs on an overpriced provider. Your agent goes live on our on-prem cluster: a rack of Dell OptiPlex machines in the 10th Floor Annex, real hardware a few floors up that you can walk over and put your hand on. Learning Layer's floor is built on three pillars, Build, Community, and Compute. Layernetes is what turns that Compute pillar into something you reach with one command. Running our own metal in 2026 is a choice, not a compromise: the floor owns its capacity, and it owns its bill.
+None of this runs on an overpriced provider. Your agent goes live on our on-prem cluster, a rack of Dell OptiPlex machines that lives in the Learning Layer Labs. Learning Layer is built on three pillars, Build, Community, and Compute. Layernetes is what turns that Compute pillar into something you reach with one command. Running our own metal in 2026 is a choice, not a compromise: the Labs own their capacity, and they own their bill.
 
 Every line of how it works is open in the [repo](https://github.com/elg0nz/layernetes). You never have to read it, and that's the point: the machinery is mine to run, the command is yours.
 
 ## Try it
 
-Layernetes is built by [Sanscourier.ai](https://sanscourier.ai) for members of [Learning Layer](https://www.learninglayer.ai/)'s AI floor at [Frontier Tower](https://frontiertower.io). For now it's members only. If you're not in the building, it isn't for you yet. If you are:
+Layernetes is built by [Sanscourier.ai](https://sanscourier.ai) for members on the [Learning Layer Labs](https://www.learninglayer.ai/). For now it's members only. If you're not in the Labs, it isn't for you yet. If you are:
 
-1. Become a member at [Frontier Tower](https://frontiertower.io) and join the AI floor.
+1. Become a member on the [Learning Layer Labs](https://www.learninglayer.ai/).
 2. Email me at [business@sanscourier.ai](mailto:business@sanscourier.ai) and you get access.
 
-Then run the Claude Code one-liner above. About a minute later your agent has a public URL, and a rack upstairs with your code running on it.
+Then run the Claude Code one-liner above. About a minute later your agent has a public URL, and a rack in the Learning Layer Labs with your code running on it.
 
-Come ship an agent, and come see the rack. And if you want the long version of how one command does a week of work, find me on the floor. I like telling that story.
+Come ship an agent, and come see the rack in the Labs. And if you want the long version of how one command does a week of work, find me there. I like telling that story.

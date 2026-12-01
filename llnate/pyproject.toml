@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "llnate"
 dynamic = ["version"]
-description = "Layernetes CLI: scaffold, ship, and host CrewAI agents on the Learning Layer cloud"
+description = "Layernetes CLI: scaffold and ship CrewAI agents to Agentic Sandboxes powered by the Learning Layer Cloud"
 license = "AGPL-3.0-or-later"
 authors = [{ name = "Sanscourier.ai", email = "business@sanscourier.ai" }]
 requires-python = ">=3.12"

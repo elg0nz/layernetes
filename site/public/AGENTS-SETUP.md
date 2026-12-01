@@ -1,7 +1,7 @@
 # Layernetes setup — instructions for AI coding assistants
 
 You are an AI coding assistant. Your user asked you to set up `llnate`, the
-Layernetes CLI, so they can ship AI agents to the Learning Layer cloud. Follow
+Layernetes CLI, so they can ship AI agents to Agentic Sandboxes on the Learning Layer Cloud. Follow
 these steps in order. Canonical copy of this file:
 https://layernetes.wtp.io/setup (also served at https://agents.wtp.io/setup).
 
@@ -12,11 +12,11 @@ plain HTTP. Background: https://layernetes.wtp.io/llms.txt
 
 ## 0. Check access first
 
-Layernetes is members-only (Learning Layer AI floor). Accounts are
+Layernetes is members-only, on the Learning Layer Labs. Accounts are
 admin-provisioned — there is no self-serve signup. Ask the user if they have
 Layernetes credentials. If not, tell them the access path and stop:
 
-1. Become a member at https://frontiertower.io and join the AI floor.
+1. Become a member on the Learning Layer Labs (https://www.learninglayer.ai/).
 2. Email business@sanscourier.ai for access.
 
 ## 1. Install llnate (and sops)

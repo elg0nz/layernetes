@@ -16,7 +16,7 @@ const postJsonLd = JSON.stringify({
   '@type': 'BlogPosting',
   headline: 'Most agents never leave the laptop. I built an on-prem cluster that gets yours live in a minute.',
   description:
-    "Building an agent got easy. Getting it off your laptop still costs a week of infrastructure. Layernetes turns that week into one command: your agent goes live at a public URL, on an on-prem cluster you can walk over and touch.",
+    "Building an agent got easy. Getting it off your laptop still costs a week of infrastructure. Layernetes turns that week into one command: your agent goes live at a public URL, on an on-prem cluster that lives in the Learning Layer Labs.",
   url: 'https://layernetes.wtp.io/blog/introducing-layernetes/',
   mainEntityOfPage: 'https://layernetes.wtp.io/blog/introducing-layernetes/',
   datePublished: '2026-07-06',
@@ -27,7 +27,7 @@ const postJsonLd = JSON.stringify({
 ---
 <Base
   title="Layernetes: ship an AI agent in a minute, not a week"
-  description="Building an agent got easy. Getting it off your laptop still costs a week of infrastructure. Layernetes turns that week into one command: your agent goes live at a public URL, on an on-prem cluster you can walk over and touch."
+  description="Building an agent got easy. Getting it off your laptop still costs a week of infrastructure. Layernetes turns that week into one command: your agent goes live at a public URL, on an on-prem cluster that lives in the Learning Layer Labs."
   accent="#7c9bff"
   accentRgb="124, 155, 255"
   page="blog-post"
@@ -76,7 +76,7 @@ const postJsonLd = JSON.stringify({
 
     <p>The hard part is the week after: the container, the server, the secrets that can't live in the repo, the domain, the TLS, and the glue between them. A week if you've done it before. A month if you're learning as you go. Then the next agent shows up and you pay it all again.</p>
 
-    <p>That week is where most agents quietly die. Not from a bug, from a tax. It annoyed me enough, watching it happen on Learning Layer's AI floor, that I built the thing that deletes it.</p>
+    <p>That week is where most agents quietly die. Not from a bug, from a tax. It annoyed me enough, watching it happen on the Learning Layer Labs, that I built the thing that deletes it.</p>
 
     <div class="ll-inline-cmd">
       <span class="tk-dim">$</span><span class="tk-fg">llnate</span><span class="tk-green">push</span>
@@ -128,7 +128,7 @@ const postJsonLd = JSON.stringify({
     <p>A URL changes what your agent is. On your laptop it's a script with an audience of one. At a public address it's something people, and other agents, can reach. Every push gets you:</p>
 
     <div class="ll-list">
-      <div class="ll-list-item"><span class="ll-list-arrow">›</span><span><b>Hosting on the floor's own compute.</b> No cloud account to open, no card on file, no surprise bill at the end of the month.</span></div>
+      <div class="ll-list-item"><span class="ll-list-arrow">›</span><span><b>Your own Agentic Sandbox, on the Labs' own compute.</b> No cloud account to open, no card on file, no surprise bill at the end of the month.</span></div>
       <div class="ll-list-item"><span class="ll-list-arrow">›</span><span><b>A public URL fingerprinted to the exact code you shipped</b>, so you always know which build is behind the link you handed out.</span></div>
       <div class="ll-list-item"><span class="ll-list-arrow">›</span><span><b>Keys that only your running agent can read</b>, decrypted in memory the instant it starts. Not in a file, not in a dashboard, not readable from a terminal, including mine.</span></div>
       <div class="ll-list-item"><span class="ll-list-arrow">›</span><span><b>One address that speaks both plain HTTP and MCP.</b> A browser, a teammate, and Claude all reach the same agent the same way, and your agent becomes a tool other agents can call.</span></div>
@@ -140,28 +140,28 @@ const postJsonLd = JSON.stringify({
 
     <p><code>llnate push</code> feels like pushing code to GitHub. On the far side, the platform runs the week you skipped, in order: it packages your agent, gives it an address and TLS, unlocks your keys in memory, seals it into its own space so your agent and your neighbor's never touch, and switches it on.</p>
 
-    <p>I built each of those steps so you would never see them. That's the whole theory: a step I do once is a step a hundred builders on this floor never do again. The commands you don't type are the product.</p>
+    <p>I built each of those steps so you would never see them. That's the whole theory: a step I do once is a step a hundred builders in the Learning Layer Labs never do again. The commands you don't type are the product.</p>
 
     <div class="ll-callout">
       <div class="ll-callout-glow"></div>
       <div class="ll-callout-eyebrow">// our own cloud, literally</div>
-      <p class="ll-callout-body">None of this runs on an overpriced provider. Your agent goes live on our on-prem cluster: a rack of Dell OptiPlex machines in the 10th Floor Annex, real hardware a few floors up that you can walk over and put your hand on. Learning Layer's floor is built on three pillars, Build, Community, and Compute. Layernetes is what turns that Compute pillar into something you reach with one command. Running our own metal in 2026 is a choice, not a compromise: the floor owns its capacity, and it owns its bill.</p>
+      <p class="ll-callout-body">None of this runs on an overpriced provider. Your agent goes live on our on-prem cluster, a rack of Dell OptiPlex machines that lives in the Learning Layer Labs. Learning Layer is built on three pillars, Build, Community, and Compute. Layernetes is what turns that Compute pillar into something you reach with one command. Running our own metal in 2026 is a choice, not a compromise: the Labs own their capacity, and they own their bill.</p>
     </div>
 
     <p>Every line of how it works is open in the <a href="https://github.com/elg0nz/layernetes">repo</a>. You never have to read it, and that's the point: the machinery is mine to run, the command is yours.</p>
 
     <h2 id="s4" class="ll-h2"><span class="ll-h2-num">04</span>Try it</h2>
 
-    <p>Layernetes is built by <a href="https://sanscourier.ai">Sanscourier.ai</a> for members of <a href="https://www.learninglayer.ai/">Learning Layer</a>'s AI floor at <a href="https://frontiertower.io">Frontier Tower</a>. For now it's members only. If you're not in the building, it isn't for you yet. If you are:</p>
+    <p>Layernetes is built by <a href="https://sanscourier.ai">Sanscourier.ai</a> for members on the <a href="https://www.learninglayer.ai/">Learning Layer Labs</a>. For now it's members only. If you're not in the Labs, it isn't for you yet. If you are:</p>
 
     <div class="ll-steps">
-      <div class="ll-step"><span class="ll-step-num">1</span><span class="ll-step-body">Become a member at <a href="https://frontiertower.io">Frontier Tower</a> and join the AI floor.</span></div>
+      <div class="ll-step"><span class="ll-step-num">1</span><span class="ll-step-body">Become a member on the <a href="https://www.learninglayer.ai/">Learning Layer Labs</a>.</span></div>
       <div class="ll-step"><span class="ll-step-num">2</span><span class="ll-step-body">Email me at <a href="mailto:business@sanscourier.ai">business@sanscourier.ai</a> and you get access.</span></div>
     </div>
 
-    <p>Then run the Claude Code one-liner above. About a minute later your agent has a public URL, and a rack upstairs with your code running on it.</p>
+    <p>Then run the Claude Code one-liner above. About a minute later your agent has a public URL, and a rack in the Learning Layer Labs with your code running on it.</p>
 
-    <p>Come ship an agent, and come see the rack. And if you want the long version of how one command does a week of work, find me on the floor. I like telling that story.</p>
+    <p>Come ship an agent, and come see the rack in the Labs. And if you want the long version of how one command does a week of work, find me there. I like telling that story.</p>
 
     <div class="ll-article-end">
       <a href="/blog/introducing-layernetes/#try-it" class="ll-btn ll-btn-sm" id="article-end-cta">Ship your first agent <span class="ll-mono">→</span></a>

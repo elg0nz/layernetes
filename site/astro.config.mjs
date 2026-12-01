@@ -13,7 +13,7 @@ export default defineConfig({
     starlight({
       title: 'Layernetes',
       description:
-        "Learning Layer's cloud for AI agents. Write your agent, run llnate push, and it goes live at a public URL any human or any AI can call. Exclusive to the AI floor.",
+        "Agentic Sandboxes powered by the Learning Layer Cloud. Write your agent, run llnate push, and it goes live in its own sandbox at a public URL any human or any AI can call. Exclusive to members on the Learning Layer Labs.",
       social: [
         {
           icon: 'github',

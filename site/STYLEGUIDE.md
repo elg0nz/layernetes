@@ -43,7 +43,7 @@ sounds like a booth banner, cut it.
 
 **Lead with the value, framed as infrastructure.** The H1 is a claim about what the
 product *is*, in a confident noun phrase. Stripe: "Financial infrastructure to grow
-your revenue." Vercel: "Agentic Infrastructure." Ours: "The cloud for AI agents." The
+your revenue." Vercel: "Agentic Infrastructure." Ours: "Agentic Sandboxes powered by the Learning Layer Cloud." The
 brand name lives in the nav; the headline does the work.
 
 **Say the smallest true thing.** Every sentence earns its place or it is deleted. No
@@ -151,9 +151,14 @@ what the reader gets; let the mechanics be the reward for reading on.
 Real edits from this site, showing the rules in motion.
 
 > ~~Build, ship, and host CrewAI-powered agents that run on your laptop.~~
-> **The cloud for AI agents.**
+> ~~The cloud for AI agents.~~
+> **Agentic Sandboxes powered by the Learning Layer Cloud.**
 
 Cut the framework and the host detail (trivia, not value). Reframed as infrastructure.
+Then dropped "cloud": every agent runs in its own sandbox, and the category is a
+sandbox, not hosting. "Learning Layer Cloud" stays in the line: it says whose
+infrastructure this is. Capitalize "Agentic Sandboxes" and "Learning Layer Cloud"
+when you use the brand line.
 
 > ~~No AWS account, no infra to run. It isn't for rent.~~
 > **No AWS account, no infra to run. The platform comes with your membership.**

@@ -115,7 +115,7 @@ PYPROJECT_TOML = '''\
 [project]
 name = "{name}"
 version = "0.1.0"
-description = "A CrewAI agent deployed on the Learning Layer cloud"
+description = "A CrewAI agent running in an Agentic Sandbox on the Learning Layer Cloud"
 requires-python = ">=3.12"
 dependencies = [
     "crewai",
@@ -278,8 +278,8 @@ AGENTS_MD = '''\
 # AGENTS.md
 
 Guidance for coding agents (and humans) writing crews in this repo. This is a
-**CrewAI agent deployed on the Learning Layer cloud** (layernetes). The whole
-project is essentially one file -- `crew.py` -- layered on top of the
+**CrewAI agent running in an Agentic Sandbox on the Learning Layer Cloud**
+(layernetes). The whole project is essentially one file -- `crew.py` -- layered on top of the
 `llagent-base` Docker image, which serves it over HTTP + MCP.
 
 Read this before editing `crew.py`. The rules below are the ones we learned the
