@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+tools="$HOME/.local/share/layernetes"
+downloads="$repo_root/.amp/in/orb-backup/setup-downloads"
+mkdir -p "$tools/bin" "$downloads"
+export PATH="$tools/bin:$PATH"
+
+step() {
+    local title="$1" start=$SECONDS
+    shift
+    printf '\n==> %s\n' "$title"
+    "$@"
+    printf '<== %s (%ss)\n' "$title" "$((SECONDS - start))"
+}
+
+# Match CI's Python and Node major versions. uv and curl ship in Amp orbs.
+step "Python 3.12" uv python install 3.12
+for package in llnate ll-api ll-operator llagent-base; do
+    if [[ ! -x "$package/.venv/bin/python" ]] ||
+        ! "$package/.venv/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 12)'; then
+        step "$package virtualenv" uv venv --python 3.12 --clear "$package/.venv"
+    fi
+    if [[ "$package" == llagent-base ]]; then
+        # Match .github/workflows/ci.yml and llagent-base/Dockerfile.
+        step "$package dependencies" uv pip install --python "$package/.venv/bin/python" \
+            pytest fastmcp==3.4.2 fastapi==0.139.0
+    else
+        step "$package dependencies" uv pip install --python "$package/.venv/bin/python" \
+            -e "./$package[dev]"
+    fi
+done
+
+case "$(uname -m)" in
+    x86_64) node_arch=x64; helm_arch=amd64 ;;
+    aarch64) node_arch=arm64; helm_arch=arm64 ;;
+    *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+esac
+
+install_node() {
+    local version=22.22.0 archive="node-v22.22.0-linux-$node_arch.tar.xz"
+    if [[ ! -x "$tools/node-v$version-linux-$node_arch/bin/node" ]]; then
+        curl --compressed -fsSL "https://nodejs.org/dist/v$version/$archive" -o "$downloads/$archive"
+        curl --compressed -fsSL "https://nodejs.org/dist/v$version/SHASUMS256.txt" -o "$downloads/node-checksums"
+        (cd "$downloads"; grep "  $archive\$" node-checksums | sha256sum -c -)
+        tar -xJf "$downloads/$archive" -C "$tools"
+    fi
+    for binary in node npm npx; do
+        ln -sfn "$tools/node-v$version-linux-$node_arch/bin/$binary" "$tools/bin/$binary"
+    done
+    node --version
+}
+step "Node 22" install_node
+
+install_site() {
+    # npm ci takes ~6s on a warm filesystem and always replaces node_modules.
+    local inputs stamp=site/node_modules/.amp-setup-inputs
+    inputs="$(sha256sum site/package.json site/package-lock.json; node --version; npm --version)"
+    if [[ -x site/node_modules/.bin/astro && -f "$stamp" ]] && [[ "$(cat "$stamp")" == "$inputs" ]]; then
+        echo "Site dependencies unchanged"
+        return
+    fi
+    npm ci --prefix site --no-audit --no-fund --prefer-offline
+    printf '%s\n' "$inputs" > "$stamp"
+}
+step "Site dependencies" install_site
+
+install_helm() {
+    local version=v3.17.3 archive="helm-v3.17.3-linux-$helm_arch.tar.gz"
+    if [[ ! -x "$tools/bin/helm" ]] || [[ "$(helm version --template '{{.Version}}')" != "$version" ]]; then
+        curl --compressed -fsSL "https://get.helm.sh/$archive" -o "$downloads/$archive"
+        curl --compressed -fsSL "https://get.helm.sh/$archive.sha256sum" -o "$downloads/helm-checksum"
+        (cd "$downloads"; sha256sum -c helm-checksum)
+        tar -xzf "$downloads/$archive" -C "$downloads" "linux-$helm_arch/helm"
+        install -m 0755 "$downloads/linux-$helm_arch/helm" "$tools/bin/helm"
+    fi
+    helm version --short
+    if ! helm repo list -o json 2>/dev/null | grep -q '"name":"gitea"'; then
+        helm repo add gitea https://dl.gitea.com/charts/
+    fi
+    # Helm otherwise re-downloads chart archives even when already present.
+    local inputs stamp=ll-infra/charts/.amp-setup-inputs
+    inputs="$(sha256sum ll-infra/Chart.yaml ll-infra/Chart.lock; helm version --short)"
+    if [[ -f "$stamp" ]] && [[ "$(cat "$stamp")" == "$inputs" ]] &&
+        helm dependency list ll-infra | awk 'NR > 1 && NF && $NF != "ok" {exit 1}'; then
+        echo "Chart dependencies unchanged"
+        return
+    fi
+    helm dependency build ll-infra
+    printf '%s\n' "$inputs" > "$stamp"
+}
+step "Helm and locked chart dependencies" install_helm
+
+# Amp and supervised services start in new login shells. Keep these tools
+# scoped to this checkout, without activating one package's Python globally.
+profile_marker="# Layernetes orb toolchain ($repo_root)"
+if ! grep -Fqx "$profile_marker" "$HOME/.bash_profile" 2>/dev/null; then
+    {
+        printf '\n%s\n' "$profile_marker"
+        printf 'if [[ "$PWD/" == %q* ]]; then\n' "$repo_root/"
+        printf '    case ":$PATH:" in\n'
+        printf '        *:%q:*) ;;\n' "$tools/bin"
+        printf '        *) export PATH=%q:"$PATH" ;;\n' "$tools/bin"
+        printf '    esac\nfi\n'
+    } >> "$HOME/.bash_profile"
+fi
+
+printf '\nReady: package-local .venv environments, Node 22, site dependencies, and Helm.\n'

@@ -32,6 +32,12 @@ top-level build; each package is built/tested on its own.
 
 ## Commands
 
+### Amp orbs
+
+- `.agents/setup` prepares Python 3.12 in each Python package's `.venv`, Node 22, site dependencies, and Helm with the locked Gitea chart. It does not provision a cluster or authenticate to external services; no resume hook is needed.
+- In an orb, use `.venv/bin/python -m pytest -q` from the package directory (`llnate`, `ll-api`, `ll-operator`, or `llagent-base`). Keep these environments separate: dependency versions differ, and shared installs can resolve `tests.conftest` from the wrong package.
+- Use the prepared dependencies rather than reinstalling before each task. Rerun `.agents/setup` after dependency changes or to repair a missing environment. From `site/`, run `npm run build` directly; Node and Helm are on PATH in checkout-scoped login shells.
+
 ### Python packages (`llnate`, `ll-api`, `ll-operator`)
 
 Each has its own `pyproject.toml` and `tests/`. Work from inside the package dir:

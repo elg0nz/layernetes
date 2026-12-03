@@ -20,3 +20,4 @@ hack/talos.env
 # OS / tooling
 .DS_Store
 .claude/
+.amp/portals/
